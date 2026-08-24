@@ -1,8 +1,26 @@
+# Este arquivo será lido pelo docker compose e monatado a partirda linha linha de comandos
+#/etc/grafana/provisioning dentro do container do Grafana
+
+# o Grafana lê automaticamente todos os arquivos YML desta pasta na inicialização do container
+# grafana e, cria/autualizade os destaques definidos, sem a necessidade de configuração manual
+# pela interface web do Grafana.
+
+# apiVersion: 1 é a versão do formato de arquivo de provisionamento do Grafana.
 apiVersion: 1
+# Datasources de origem dos dados, ou seja, é de onde viram as metricas para serem exibidas no dashboard
 datasources:
+# Nome que aparece na lista de datasources dentro do grafana
   - name: Prometheus
+# Tipo de datasource(plugin nativo do grafana)
     type: prometheus
+# Modo proxy, as requisições passam pelo backend do Grafana, o usúario acessa os dados de métricas, via dashboard do grafana
+# sem ter acesso ao promethues
     access: proxy
-    url: http://localhost:9090
+# Endereço de conexão do prometheus com o grafana.
+# Aqui está sendo usado o nome do serviço do docker criado para o prometheus.
+    url: http://prometheus:9090
+# Define este datasource como padrão ao criar novos datasources dentro do grafana
     isDefault: true
+# Indica que este datasource é editável manualmente.
+# podemos alterar as configurações dentro do grafana
     editable: true
